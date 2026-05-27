@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "crowd-watch",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Crowd Watch",
+        "description": "Review possible coordinated activity signals in this thread.",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/crowd-watch"
+      }
+    ]
+  },
+  "forms": {
+    "crowdWatch": "/internal/menu/crowd-watch"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "permissions": {
+    "reddit": true,
+    "redis": true
+  },
+  "dev": {
+    "subreddit": "crowd_watch_dev"
+  }
+}
